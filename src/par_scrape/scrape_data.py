@@ -2,6 +2,8 @@
 
 import json
 from pathlib import Path
+from types import GenericAlias
+from typing import cast
 
 import pandas as pd
 from langchain_anthropic import ChatAnthropic
@@ -69,7 +71,9 @@ def create_container_model(dynamic_model: type[BaseModel]) -> type[BaseModel]:
     Returns:
         Type[BaseModel]: A container model for a list of listings.
     """
-    return create_model("DynamicListingsContainer", listings=(list[dynamic_model], ...))
+    # Pydantic accepts a runtime generic alias as a field annotation.
+    listing_type = cast(type, GenericAlias(list, dynamic_model))
+    return create_model("DynamicListingsContainer", listings=(listing_type, ...))
 
 
 def format_data(

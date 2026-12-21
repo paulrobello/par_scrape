@@ -195,7 +195,7 @@ LANGCHAIN_PROJECT=par_scrape
 
 * ANTHROPIC_API_KEY is required for Anthropic. Get a key from https://console.anthropic.com/
 * OPENAI_API_KEY is required for OpenAI. Get a key from https://platform.openai.com/account/api-keys
-* GITHUB_TOKEN is required for GitHub Models. Get a free key from https://github.com/marketplace/models
+* GitHub Models retired on July 30, 2026. The legacy provider is retained only for an explicitly configured compatible endpoint and model; use another provider for hosted inference.
 * GOOGLE_API_KEY is required for Google Models. Get a free key from https://console.cloud.google.com
 * XAI_API_KEY is required for XAI. Get a free key from https://x.ai/api
 * GROQ_API_KEY is required for Groq. Get a free key from https://console.groq.com/
@@ -214,14 +214,16 @@ If a specific provider is not listed but has an OpenAI compatible endpoint you c
 * PARAI_MODEL=Your selected model
 * PARAI_AI_BASE_URL=The providers OpenAI endpoint URL
 
+Markdown-only output requires no inference or API key. Structured JSON/CSV/Excel output uses the selected provider; the default OpenAI model is now GPT-6.1 Terra (`gpt-6.1-terra`). Choose `gpt-6-luna` explicitly for lower-cost extraction. Explicit model selections are preserved.
+
 ### Running from source
 ```bash
-uv run par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" -f "Cache Price" --model gpt-4o-mini --display-output md
+uv run par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" -f "Cache Price" -O json --model gpt-6-luna --display-output md
 ```
 
 ### Running if installed from PyPI
 ```bash
-par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" -f "Cache Price" --model gpt-4o-mini --display-output md
+par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" -f "Cache Price" -O json --model gpt-6-luna --display-output md
 ```
 
 ### Options
@@ -269,17 +271,17 @@ par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -
 ```bash
 par_scrape --url "https://openai.com/api/pricing/" -f "Model" -f "Pricing Input" -f "Pricing Output" -O json -O csv --pricing details --display-output csv
 ```
-* Using Playwright, displaying JSON output and waiting for text gpt-4o to be in page before continuing:
+* Using Playwright, displaying JSON output and waiting for text gpt-6-luna to be in page before continuing:
 ```bash
-par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" --scraper playwright -O json -O csv -d json --pricing details -w text -i gpt-4o
+par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" --scraper playwright -O json -O csv -d json --pricing details -w text -i gpt-6-luna
 ```
 * Specifying a custom model and output folder:
 ```bash
-par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" --model gpt-4 --output-folder ./custom_output -O json -O csv --pricing details -w text -i gpt-4o
+par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" --model gpt-6.1-terra --output-folder ./custom_output -O json -O csv --pricing details -w text -i gpt-6-luna
 ```
 * Running in silent mode with a custom run name:
 ```bash
-par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" --silent --run-name my_custom_run --pricing details -O json -O csv -w text -i gpt-4o
+par_scrape --url "https://openai.com/api/pricing/" -f "Title" -f "Description" -f "Price" --silent --run-name my_custom_run --pricing details -O json -O csv -w text -i gpt-6-luna
 ```
 * Using the cleanup option to remove the output folder after scraping:
 ```bash
@@ -359,7 +361,7 @@ Notes: configuration problems (unknown provider, an LLM format requested without
 
 ## What's New
 
-- Version 0.11.0
+- Version 0.11.1
   - New `par_scrape queue` command group (`list`, `status`, `retry`, `reset`) to inspect and repair the resume queue without hand-editing `~/.par_scrape/jobs.sqlite` (ENH-006). Bare `par_scrape -u URL ...` still works; `par_scrape scrape -u URL ...` is also accepted.
   - New `--prune` flag strips nav/footer boilerplate before LLM extraction, cutting input tokens ~30–60% with no loss of extracted fields (ENH-003).
   - New library API: `from par_scrape import scrape` for pipelines, notebooks, and other agents (provisional) (ENH-005).

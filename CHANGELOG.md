@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Nothing yet._
 
+## [0.11.1] - 2026-12-21
+
+### Changed
+- Updated PAR AI Core to 0.5.14 and refreshed stable runtime and development dependencies, including LiteLLM 1.114.2.
+- Structured extraction now defaults to GPT-6.1 Terra for OpenAI; explicitly selected models remain unchanged. Markdown-only runs still use no LLM.
+- Reject the retired GitHub Models service during structured-extraction configuration unless an explicit compatible endpoint and model are supplied.
+
+### Fixed
+- Construct dynamic Pydantic listing types with a runtime generic alias for compatibility with the updated type checker.
+- Request complete structured extraction responses rather than streaming output that the scraper does not consume incrementally.
+
 ## [0.11.0] - 2026-07-11
 
 ### Added

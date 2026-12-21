@@ -48,14 +48,15 @@ keywords = [
 ]
 dependencies = [
     "beautifulsoup4>=4.15.0",
-    "pandas>=3.0.3",
-    "pydantic>=2.13.4",
-    "python-dotenv>=1.2.2",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
     "rich>=15.0.0",
-    "typer>=0.26.8",
+    "typer>=0.29.5",
     "openpyxl>=3.1.5",
     "tabulate>=0.10.0",
-    "par-ai-core[all]>=0.5.9",
+    "par-ai-core[all]>=0.5.14",
+    "langchain-anthropic>=1.9.2",
 ]
 
 [project.license]
@@ -80,13 +81,14 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "build>=1.5.1",
-    "pyright>=1.1.411",
-    "ruff>=0.15.21",
-    "pre-commit>=4.6.0",
-    "pytest>=9.1.1",
-    "pytest-mock>=3.15.1",
+    "build>=1.6.1",
+    "pyright>=1.1.414",
+    "ruff>=0.17.8",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-mock>=3.17.0",
     "pytest-cov>=7.1.0",
+    "httpx2>=2.18.1",
 ]
 
 [tool.hatch.version]

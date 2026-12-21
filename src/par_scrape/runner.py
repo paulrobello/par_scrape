@@ -25,6 +25,7 @@ import typer
 from par_ai_core.llm_config import LlmConfig, ReasoningEffort
 from par_ai_core.llm_providers import (
     LlmProvider,
+    provider_base_urls,
     provider_default_models,
     provider_env_key_names,
 )
@@ -265,6 +266,14 @@ def validate_llm_options(
         # (ENH-005) raises before reaching here when an LLM format is requested
         # without a provider, so a provider is guaranteed.
         assert config.ai_provider is not None
+        if config.ai_provider == LlmProvider.GITHUB and (
+            not model or not config.ai_base_url or config.ai_base_url == provider_base_urls[LlmProvider.GITHUB]
+        ):
+            console_out.print(
+                "[bold red]GitHub Models has retired. Select another provider, or specify both an explicit "
+                "compatible endpoint and model.[/bold red]"
+            )
+            raise typer.Exit(1)
         if not model:
             model = provider_default_models[config.ai_provider]
 
@@ -285,6 +294,7 @@ def validate_llm_options(
             provider=config.ai_provider,
             model_name=model,
             temperature=0,
+            streaming=False,
             base_url=config.ai_base_url,
             reasoning_effort=config.reasoning_effort,
             reasoning_budget=config.reasoning_budget,

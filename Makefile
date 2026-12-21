@@ -83,6 +83,10 @@ typecheck-stats:			# Perform static type checks with pyright and print stats
 .PHONY: checkall
 checkall: format lint typecheck test	# Check all the things
 
+.PHONY: checkall-ci
+checkall-ci: checkall package  # CI checks plus release-package build
+	$(ruff) format --check src/$(lib) tests
+
 .PHONY: pre-commit              # run pre-commit checks on all files
 pre-commit:
 	pre-commit run --all-files
